@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>You are special 💖</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background:
+      radial-gradient(circle at 1px 1px, #1f1f1f 1px, transparent 0);
+    background-size: 24px 24px;
+    background-color: #0b0b0b;
+  }
+  .script { font-family: 'Pacifico', cursive; }
+  .glow { box-shadow: 0 0 30px rgba(255,64,129,.6); }
+</style>
+</head>
+
+<body class="text-white flex justify-center">
+
+<main class="w-full max-w-sm px-4 py-10 space-y-10">
+
+<!-- SCREEN 1 -->
+<section id="s1" class="text-center space-y-4">
+  <div class="w-24 h-24 mx-auto rounded-full bg-pink-500/20 flex items-center justify-center glow">🐻</div>
+  <h1 class="text-3xl text-pink-400 script">Hey Beautiful</h1>
+  <p class="text-sm text-gray-300">Do you even know how cute you are?</p>
+  <button onclick="go(1)" class="w-full py-3 rounded-full bg-gradient-to-r from-pink-500 to-pink-400 glow">
+    Open My Heart 🤍
+  </button>
+</section>
+
+<!-- SCREEN 2 -->
+<section id="s2" class="hidden text-center space-y-4">
+    <p class="text-gray-300">Measuring your cuteness…</p>
+  
+    <!-- Percentage -->
+    <h2 id="percent" class="text-4xl font-bold text-pink-400">0%</h2>
+  
+    <!-- Progress bar -->
+    <div class="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
+      <div id="bar"
+        class="h-full bg-gradient-to-r from-pink-300 to-pink-500 transition-all duration-300"
+        style="width:0%">
+      </div>
+    </div>
+
+    <p id="calcText" class="text-gray-300">
+        Calculating cuteness<span id="dots">...</span>
+      </p>
+      
+  
+    <p id="warning" class="text-pink-400 text-sm hidden">
+      ⚠️ WARNING: TOO CUTE TO HANDLE
+    </p>
+  
+    <button id="continueBtn"
+      onclick="go(2)"
+      class="hidden w-full py-3 rounded-full bg-pink-500/30">
+      Continue →
+    </button>
+  </section>
+  
+<!-- SCREEN 3 -->
+<section id="s3" class="hidden space-y-4">
+  <h3 class="text-center script text-xl">Just for you</h3>
+  <p class="text-center text-sm text-gray-400">Tap each one to reveal</p>
+  <div class="space-y-3">
+    <button class="reveal">♡</button>
+    <button class="reveal">♡</button>
+    <button class="reveal">♡</button>
+    <button class="reveal">♡</button>
+  </div>
+  <button onclick="go(3)" class="w-full py-3 rounded-full bg-gradient-to-r from-pink-500 to-pink-400">
+    See more →
+  </button>
+</section>
+
+<!-- SCREEN 4 -->
+<section id="s4" class="hidden space-y-3">
+  <h3 class="text-center script text-xl">Just for you</h3>
+  <div class="card">You look adorable</div>
+  <div class="card">You have the sweetest vibe</div>
+  <div class="card">You make things feel lighter</div>
+  <div class="card">You are naturally charming</div>
+  <div class="card">You make everything special</div>
+  <button onclick="go(4)" class="w-full py-3 rounded-full bg-pink-500">Continue →</button>
+</section>
+
+<!-- SCREEN 5 -->
+<section id="s5" class="hidden text-center space-y-4">
+  <h3 class="script text-xl">A little note for you</h3>
+  <div onclick="go(5)" class="cursor-pointer bg-gradient-to-br from-pink-200 to-pink-100 rounded-2xl p-6 text-gray-800">
+    <div class="text-4xl">🎀</div>
+    <p class="text-sm mt-2">Tap to open</p>
+  </div>
+</section>
+
+<!-- SCREEN 6 -->
+<section id="s6" class="hidden space-y-4">
+  <h3 class="script text-xl text-center">A little note for you</h3>
+  <div class="bg-gradient-to-br from-pink-200 to-pink-100 p-5 rounded-2xl text-gray-800 text-sm leading-relaxed">
+    I just wanted to tell you something… you’re really special in a way that’s hard to explain.
+    <br><br>
+    There’s a softness in the way you talk, a sweetness in the way you smile,
+    and something genuine about you that just feels right.
+    <br><br>
+    You’re just you — and that’s what makes you so lovely 💗
+  </div>
+  <button onclick="go(6)" class="w-full py-3 rounded-full bg-pink-500">
+    One more thing →
+  </button>
+</section>
+
+<!-- SCREEN 7 -->
+<section id="s7" class="hidden text-center space-y-4">
+  <div class="w-24 h-24 mx-auto bg-pink-500/20 flex items-center justify-center glow"><div class="tenor-gif-embed" data-postid="2972827856134174678" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/bubu-dudu-cheek-pinch-gif-2972827856134174678">Bubu Dudu GIF</a>from <a href="https://tenor.com/search/bubu-gifs">Bubu GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script></div>
+  <p class="script text-pink-300 text-lg">You’ll always be special to me</p>
+</section>
+
+</main>
+
+<script>
+function go(n){
+  document.getElementById(`s${n}`).classList.add("hidden");
+  document.getElementById(`s${n+1}`).classList.remove("hidden");
+}
+
+document.querySelectorAll(".reveal").forEach(btn=>{
+  btn.className="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-gray-300";
+  btn.onclick=()=>{btn.innerText="💗";btn.classList.add("bg-pink-500/30");}
+});
+
+document.querySelectorAll(".card").forEach(c=>{
+  c.className="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-center";
+});
+</script>
+
+<script>
+    function go(n){
+      document.getElementById(`s${n}`).classList.add("hidden");
+      const next = document.getElementById(`s${n+1}`);
+      next.classList.remove("hidden");
+    
+      // start progress animation when screen 2 opens
+      if(n === 1){
+        startProgress();
+      }
+    }
+    
+    /* PROGRESS BAR LOGIC */
+    function startProgress(){
+      let percent = 0;
+      const percentEl = document.getElementById("percent");
+      const bar = document.getElementById("bar");
+      const warning = document.getElementById("warning");
+      const btn = document.getElementById("continueBtn");
+    
+      const interval = setInterval(() => {
+        percent++;
+        percentEl.innerText = percent + "%";
+        bar.style.width = percent + "%";
+    
+        if(percent >= 100){
+          clearInterval(interval);
+    
+          // switch to infinite mode
+          setTimeout(() => {
+            percentEl.innerText = "∞";
+            bar.classList.add("animate-pulse");
+            warning.classList.remove("hidden");
+            btn.classList.remove("hidden");
+          }, 400);
+        }
+      }, 30);
+    }
+    
+    /* REVEAL HEARTS */
+    document.querySelectorAll(".reveal").forEach(btn=>{
+      btn.className =
+        "w-full py-3 rounded-xl bg-white/5 border border-white/10 text-gray-300";
+      btn.onclick = () => {
+        btn.innerText = "💗";
+        btn.classList.add("bg-pink-500/30");
+      };
+    });
+    
+    /* CARDS */
+    document.querySelectorAll(".card").forEach(c=>{
+      c.className =
+        "w-full py-3 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-center";
+    });
+    </script>
+
+<script>
+    function startProgress(){
+      let percent = 0;
+      const percentEl = document.getElementById("percent");
+      const bar = document.getElementById("bar");
+      const warning = document.getElementById("warning");
+      const btn = document.getElementById("continueBtn");
+      const calcText = document.getElementById("calcText");
+      const dots = document.getElementById("dots");
+    
+      // animated dots ...
+      let dotCount = 0;
+      const dotInterval = setInterval(() => {
+        dotCount = (dotCount + 1) % 4;
+        dots.innerText = ".".repeat(dotCount);
+      }, 400);
+    
+      const interval = setInterval(() => {
+        percent++;
+        percentEl.innerText = percent + "%";
+        bar.style.width = percent + "%";
+    
+        if(percent >= 100){
+          clearInterval(interval);
+          clearInterval(dotInterval);
+    
+          setTimeout(() => {
+            // switch to infinity mode
+            percentEl.innerText = "∞";
+            bar.classList.add("animate-pulse");
+            calcText.classList.add("hidden");
+            warning.classList.remove("hidden");
+            btn.classList.remove("hidden");
+          }, 400);
+        }
+      }, 30);
+    }
+    </script>
+    
+    
+
+</body>
+</html>
